@@ -1,4 +1,5 @@
 const SessionTrack = require('./session.model.js');
+
 const ACTIVE_THRESHOLD_MS = 60 * 1000;
 
 const sessionController = {

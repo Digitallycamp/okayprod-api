@@ -6,7 +6,6 @@ const session = require('express-session');
 const { MongoStore } = require('connect-mongo');
 const app = require('./app.js');
 
-// Routers
 const authRouter = require('./module/auth/auth.routes.js');
 const profileRouter = require('./module/profile/profile.routes.js');
 const securityRouter = require('./module/security/security.routes.js');
@@ -15,19 +14,15 @@ const storefrontRouter = require('./module/storefront/storefront.routes.js');
 const transactionRouter = require('./module/transaction/transaction.routes.js');
 const productRouter = require('./module/products/product.route.js');
 
-// Swagger
 const swaggerUi = require('swagger-ui-express');
 const swaggerDocument = require('./utils/swagger.json');
 
-// Error handling — destructure errorHandler (that's what the file exports)
 const { errorHandler } = require('./common/middleware/error.middleware.js');
 
-// DB
 const connectDb = require('./common/db/connetDb.js');
 
 const port = process.env.PORT || 8000;
 
-// CORS
 app.use(
 	cors({
 		origin: ['http://localhost:5173', 'http://localhost:5174'],
@@ -38,7 +33,6 @@ app.use(
 
 app.use(express.json());
 
-// Session
 app.use(
 	session({
 		name: 'betterAuth_session',
@@ -59,10 +53,8 @@ app.use(
 	})
 );
 
-// API docs
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
-// Routes
 app.use('/api/v1/auth', authRouter);
 app.use('/api/v1/profile', profileRouter);
 app.use('/api/v1/security', securityRouter);
@@ -71,10 +63,8 @@ app.use('/api/v1/storefront', storefrontRouter);
 app.use('/api/v1/transactions', transactionRouter);
 app.use('/api/v1/products', productRouter);
 
-// Error handler — MUST be after all routes
 app.use(errorHandler);
 
-// Start server
 const startServer = async () => {
 	await connectDb();
 	app.listen(port, () => {

@@ -9,9 +9,12 @@ const {
 
 const securityRouter = express.Router();
 
-securityRouter.post( '/change-password', auth, 
-    validate(changePasswordSchema), securityController.changePassword );
-
+securityRouter.post(
+	'/change-password',
+	auth,
+	validate(changePasswordSchema),
+	securityController.changePassword
+);
 
 securityRouter.get('/2fa', auth, securityController.get2FA);
 

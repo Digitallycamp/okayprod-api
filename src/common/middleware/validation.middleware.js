@@ -6,20 +6,16 @@ const validate = (schema, property = 'body') => {
 			abortEarly: false,
 			stripUnknown: true,
 		});
-
 		if (error) {
 			const errors = error.details.map((detail) => ({
 				field: detail.path.join('.'),
 				message: detail.message.replace(/["]/g, ''),
 			}));
-
-			return next(
-				new ApiError(
-					StatusCodes.BAD_REQUEST,
-					'Validation failed',
-					errors
-				)
-			);
+			return res.status(400).json({
+				success: false,
+				message: 'Validation failed',
+				errors,
+			});
 		}
 
 		req[property] = value;

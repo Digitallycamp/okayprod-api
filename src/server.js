@@ -19,11 +19,9 @@ const swaggerDocument = require('./utils/swagger.json');
 
 const { errorHandler } = require('./common/middleware/error.middleware.js');
 
-
 const connectDb = require('./common/db/connetDb.js');
 
 const port = process.env.PORT || 8000;
-
 
 app.use(
 	cors({
@@ -34,7 +32,6 @@ app.use(
 );
 
 app.use(express.json());
-
 
 app.use(
 	session({
@@ -56,7 +53,6 @@ app.use(
 	})
 );
 
-
 app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 app.use('/api/v1/auth', authRouter);
@@ -68,7 +64,6 @@ app.use('/api/v1/transactions', transactionRouter);
 app.use('/api/v1/products', productRouter);
 
 app.use(errorHandler);
-
 
 const startServer = async () => {
 	await connectDb();

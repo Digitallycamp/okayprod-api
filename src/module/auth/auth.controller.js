@@ -70,8 +70,10 @@ const authController = {
 
 			const newUser = new User({ email, password });
 			await newUser.save();
+			
+			// Make sure this line is here so a Storefront is created on register!
 			await createStorefrontForUser(newUser._id);
-
+			
 			return res.status(201).json({ message: 'User registered successfully' });
 		} catch (error) {
 			console.error('Error during registration:', error);
@@ -140,6 +142,7 @@ const authController = {
 				isNewUser = true;
 			}
 
+			// Only create a Storefront if this is a BRAND NEW user
 			if (isNewUser) {
 				await createStorefrontForUser(user._id);
 			}

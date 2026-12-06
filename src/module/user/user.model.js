@@ -10,6 +10,10 @@ const userSchema = new mongoose.Schema({
 	resetPasswordExpires: { type: Date, default: null },
 	twoFactorEnabled: { type: Boolean, default: false },
 	role: { type: String, enum: ['seller', 'admin'], default: 'seller' },
+	availableBalance: { 
+		type: Number, 
+		default: 4250.00 // The starting balance from Figma
+	},
 });
 
 userSchema.pre('save', async function () {

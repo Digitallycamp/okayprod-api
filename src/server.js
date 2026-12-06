@@ -6,6 +6,9 @@ const session = require('express-session');
 const { MongoStore } = require('connect-mongo');
 const app = require('./app.js');
 
+
+
+
 // Routers
 const authRouter = require('./module/auth/auth.routes.js');
 const profileRouter = require('./module/profile/profile.routes.js');
@@ -14,6 +17,7 @@ const sessionRouter = require('./module/session/session.routes.js');
 const storefrontRouter = require('./module/storefront/storefront.routes.js');
 const transactionRouter = require('./module/transaction/transaction.routes.js');
 const productRouter = require('./module/products/product.route.js');
+const billingRouter = require('./module/billing/billing.routes.js');
 
 // Swagger
 const swaggerUi = require('swagger-ui-express');
@@ -71,10 +75,13 @@ app.use('/api/v1/storefront', storefrontRouter);
 app.use('/api/v1/transactions', transactionRouter);
 app.use('/api/v1/products', productRouter);
 
-// Error handler — MUST be after all routes
+app.use('/api/v1/billing', billingRouter);
+
+
+
 app.use(errorHandler);
 
-// Start server
+
 const startServer = async () => {
 	await connectDb();
 	app.listen(port, () => {

@@ -13,8 +13,12 @@ const productController = {
 			data: product,
 		});
 	},
-
-	// NEW
+    getProductById: async (req, res) => {
+	const userId = req.session.user.id;
+	const product = await productServices.getProductById(req.params.id, userId);
+	if (!product) return res.status(404).json({ success: false, message: 'Product not found' });
+	return res.status(200).json({ success: true, data: product });
+},
 	getProducts: async (req, res) => {
 		try {
 			const userId = req.session.user.id;

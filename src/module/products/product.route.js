@@ -8,8 +8,9 @@ const { createProductSchema } = require('./product.validation.js');
 
 const productRouter = express.Router();
 
-// NEW: Get all products for the logged-in user
+
 productRouter.get('/', auth, productController.getProducts);
+productRouter.get('/:id', auth, productController.getProductById);
 
 productRouter.post(
 	'/create',

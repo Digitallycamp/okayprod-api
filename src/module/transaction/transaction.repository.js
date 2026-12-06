@@ -47,6 +47,28 @@ const transactionRepository = {
 		};
 	},
 
+getWeeklyGrowth: async (userId) => {
+    const oneWeekAgo = new Date();
+    oneWeekAgo.setDate(oneWeekAgo.getDate() - 7);
+
+    const result = await Transaction.aggregate([
+        {
+            $match: {
+                user: new mongoose.Types.ObjectId(userId),
+                status: 'COMPLETED',
+                transactionDate: { $gte: oneWeekAgo }
+            }
+        },
+        {
+            $group: {
+                _id: null,
+                total: { $sum: '$amount' }
+            }
+        }
+    ]);
+    return result[0]?.total || 0;
+},
+
 	getTransactionStats: async ({ userId, startDate, endDate }) => {
 		const now = new Date();
 		let currentStart;

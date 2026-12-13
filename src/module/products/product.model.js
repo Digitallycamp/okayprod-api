@@ -119,6 +119,25 @@ const productSchema = new mongoose.Schema(
 			type: String,
 			trim: true,
 		},
+		pricing_model: {
+            type: String,
+            enum: ['fixed', 'hourly', 'daily', 'project'],
+            default: 'fixed',
+        },
+        booking_url: {
+            type: String,
+            trim: true,
+        },
+        delivery_timeline: {
+            type: String,
+            enum: ['instant', '1-2-days', '3-5-days', '1-2-weeks', 'custom'],
+            default: 'instant',
+        },
+        location_format: {
+            type: String,
+            enum: ['remote', 'in-person', 'hybrid'],
+            default: 'remote',
+        },
 	},
 	{
 		timestamps: true,

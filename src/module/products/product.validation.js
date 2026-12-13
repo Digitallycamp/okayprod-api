@@ -107,6 +107,36 @@ const createProductSchema = Joi.object({
 			then: Joi.number().required(),
 			otherwise: Joi.number().optional(),
 		}),
+	
+	pricing_model: Joi.string()
+        .valid('fixed', 'hourly', 'daily', 'project')
+        .when('product_type', {
+            is: 'service',
+            then: Joi.string().required(),
+            otherwise: Joi.string().optional(),
+        }),
+    
+    booking_url: Joi.string()
+        .uri()
+        .trim()
+        .optional()
+        .allow(''),
+
+    delivery_timeline: Joi.string()
+        .valid('instant', '1-2-days', '3-5-days', '1-2-weeks', 'custom')
+        .when('product_type', {
+            is: 'service',
+            then: Joi.string().required(),
+            otherwise: Joi.string().optional(),
+        }),
+
+    location_format: Joi.string()
+        .valid('remote', 'in-person', 'hybrid')
+        .when('product_type', {
+            is: 'service',
+            then: Joi.string().required(),
+            otherwise: Joi.string().optional(),
+        }),
 
 	shipping_rate_type: Joi.string()
 		.valid('calculated', 'flat')

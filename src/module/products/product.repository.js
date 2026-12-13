@@ -9,10 +9,12 @@ const productRepository = {
 		return product;
 	},
 
-	// NEW: Fetch all products for a user
 	getProductsByUser: async (userId) => {
 		return await Product.find({ user: userId }).sort({ createdAt: -1 });
 	},
+	getProductById: async (productId, userId) => {
+	return await Product.findOne({ _id: productId, user: userId });
+},
 };
 
 module.exports = productRepository;
